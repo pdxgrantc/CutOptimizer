@@ -53,7 +53,9 @@ void Optimize::addPart(std::string label,
     // Push for number of parts
     for (int i = 0; i < count; i++)
     {
+        newPanel.id = nextPartID;
         parts.push_back(newPanel);
+        nextPartID = nextPartID + 1;
     }
 }
 
@@ -73,7 +75,9 @@ void Optimize::addStock(std::string label,
     // Push for number of parts
     for (int i = 0; i < count; i++)
     {
+        newPanel.id = nextPartID;
         stocks.push_back(newPanel);
+        nextPartID = nextPartID + 1;
     }
 }
 
@@ -103,6 +107,7 @@ int Optimize::getProgress() const
 static void printItem(const panel& data)
 {
     std::cout << std::left
+        << data.id << ": "
         << std::setw(25) << data.label
         << "length: " << std::setw(10) << data.length
         << "width: " << std::setw(10) << data.width

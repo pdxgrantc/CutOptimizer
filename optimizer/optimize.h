@@ -7,6 +7,9 @@
 struct panel;
 struct rawPanelData;
 
+// Aliases for increased readability
+using PartID = uint32_t;
+
 class Optimize
 {
 public:
@@ -39,12 +42,15 @@ private:
     std::vector<panel> stocks;
     std::vector<panel> parts;
     void processLine(const std::string& line);
+    PartID nextStockID = 1;
+    PartID nextPartID = 1;
 };
 
 // holds validated data for a part to be cut or a stock sheet to use
 // height and widths will now be defined as the number of 32nds in order for them to be an int
 struct panel
 {
+    PartID id;
     std::string label; // Human-readable name/label
     int length;
     int width;
