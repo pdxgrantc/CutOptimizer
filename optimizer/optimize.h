@@ -15,9 +15,9 @@ public:
 
     // panel operations
     // stocks
-    void addStock(const panel& data);
+    void addStock(panel& data);
     // parts
-    void addPart(const panel& data);
+    void addPart(panel& data);
     void print() const;
     int getProgress() const;
     void setProgress(int);
@@ -40,6 +40,7 @@ struct panel // holds data for a part to be cut or a stock sheet to use.
     float length;
     float width;
     char grainDirection;
+    float area;
 };
 
 struct rawPanelData

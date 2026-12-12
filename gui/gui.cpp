@@ -44,7 +44,6 @@ GUI::~GUI()
 {
     delete optimizer;
     delete button;
-
 }
 
 void GUI::paintEvent(QPaintEvent* event)
@@ -102,6 +101,9 @@ void GUI::setupOptimizer(const QString& filePath)
 
     // Window setup
     setWindowTitle(QString::fromStdString(windowName));
+
+    // log data to terminal
+    optimizer->print();
 }
 
 void GUI::setupProgressBar()

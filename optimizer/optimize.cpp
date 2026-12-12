@@ -34,13 +34,15 @@ std::string Optimize::getName()
     return name;
 }
 
-void Optimize::addPart(const panel& data)
+void Optimize::addPart(panel& data)
 {
+    data.area = data.length * data.width;
     parts.push_back(data);
 }
 
-void Optimize::addStock(const panel& data)
+void Optimize::addStock(panel& data)
 {
+    data.area = data.length * data.width;
     stocks.push_back(data);
 }
 
@@ -73,6 +75,7 @@ static void printItem(const panel& data)
         << std::setw(25) << data.label
         << "length: " << std::setw(10) << data.length
         << "width: " << std::setw(10) << data.width
+        << "area: " << std::setw(10) << data.area
         << "grain direction: " << data.grainDirection
         << '\n';
 }
