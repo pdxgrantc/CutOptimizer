@@ -6,6 +6,9 @@
 #include <fstream>
 #include <iostream>
 #include <iomanip>
+#include <utility>
+
+int convertTo32(float value);
 
 Optimize::Optimize(const std::string& filePath)
 {
@@ -34,16 +37,44 @@ std::string Optimize::getName()
     return name;
 }
 
-void Optimize::addPart(panel& data)
+void Optimize::addPart(std::string label,
+                       const float length,
+                       const float width,
+                       const char grainDirection,
+                       const int count)
 {
-    data.area = data.length * data.width;
-    parts.push_back(data);
+    // Define struct values
+    panel newPanel;
+    newPanel.label = std::move(label);
+    newPanel.length = convertTo32(length);
+    newPanel.width = convertTo32(width);
+    newPanel.grainDirection = grainDirection;
+    newPanel.area = newPanel.length * newPanel.width;
+    // Push for number of parts
+    for (int i = 0; i < count; i++)
+    {
+        parts.push_back(newPanel);
+    }
 }
 
-void Optimize::addStock(panel& data)
+void Optimize::addStock(std::string label,
+                        const float length,
+                        const float width,
+                        const char grainDirection,
+                        const int count)
 {
-    data.area = data.length * data.width;
-    stocks.push_back(data);
+    // Define struct values
+    panel newPanel;
+    newPanel.label = std::move(label);
+    newPanel.length = convertTo32(length);
+    newPanel.width = convertTo32(width);
+    newPanel.grainDirection = grainDirection;
+    newPanel.area = newPanel.length * newPanel.width;
+    // Push for number of parts
+    for (int i = 0; i < count; i++)
+    {
+        stocks.push_back(newPanel);
+    }
 }
 
 std::vector<panel> Optimize::getStocks() const
@@ -92,4 +123,12 @@ void Optimize::print() const
     {
         printItem(part);
     }
+}
+
+// Helper Funcions
+// Takes a float and converts it to number of 1/32 rounding up
+int convertTo32(const float value)
+{
+    // Round up to the nearest 32nd of an inch
+    return static_cast<int>(std::ceil(value * 32.0f));
 }

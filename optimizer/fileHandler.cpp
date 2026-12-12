@@ -37,18 +37,7 @@ void Optimize::processLine(const std::string& line)
         rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3), tokens.at(4), tokens.at(5));
         if (data.isValid)
         {
-            panel newPanel;
-            newPanel.length = data.length;
-            newPanel.width = data.width;
-            newPanel.grainDirection = data.grainDirection;
-            newPanel.label = data.label;
-
-            // Add panels
-            for (int i = 0; i < data.count; i++)
-            {
-                // add part to the vector
-                addPart(newPanel);
-            }
+            addPart(data.label, data.length, data.width, data.grainDirection, data.count);
         }
     }
     else if (tokens.at(0) == "S") // Stock Line
@@ -56,18 +45,7 @@ void Optimize::processLine(const std::string& line)
         rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3), tokens.at(4), tokens.at(5));
         if (data.isValid)
         {
-            panel newPanel;
-            newPanel.length = data.length;
-            newPanel.width = data.width;
-            newPanel.grainDirection = data.grainDirection;
-            newPanel.label = data.label;
-
-            // Add panels
-            for (int i = 0; i < data.count; i++)
-            {
-                // add part to the vector
-                addStock(newPanel);
-            }
+            addPart(data.label, data.length, data.width, data.grainDirection, data.count);
         }
     }
     else if (tokens.at(0) == "K") // Kerf
