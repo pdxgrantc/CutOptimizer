@@ -14,6 +14,8 @@
 #include "optimize.h"
 
 void readLines(std::ifstream file);
-rawPanelData validateLine(const std::string&, const std::string&, const std::string&, const std::string&, std::string);
+rawPanelData validateLine(const std::string &, const std::string &,
+                          const std::string &, const std::string &,
+                          std::string);
 
 #endif // CUTOPTIMIZER_FILE_HANDLER_H
