@@ -10,28 +10,29 @@
 #include <QPushButton>
 #include <QStyleOptionButton>
 
-class GUI : public QWidget {
+class GUI : public QWidget
+{
 public:
-  explicit GUI(QWidget *parent = nullptr);
-  ~GUI() override;
+    explicit GUI(QWidget* parent = nullptr);
+    ~GUI() override;
 
 protected:
-  void paintEvent(QPaintEvent *event);
+    void paintEvent(QPaintEvent* event);
 
 private:
-  Optimize *optimizer = nullptr;
-  QString filename; // used to save the csv filepath upon import
-  QLabel *progressLabel = nullptr;
+    Optimize* optimizer = nullptr;
+    QString filename; // used to save the csv filepath upon import
+    QLabel* progressLabel = nullptr;
 
-  // Visible elements
-  QPushButton *button = nullptr;
-  QProgressBar *progressBar = nullptr;
+    // Visible elements
+    QPushButton* button = nullptr;
+    QProgressBar* progressBar = nullptr;
 
-  void findCSV();
-  void setupOptimizer(const QString &);
-  void drawStocks(QPainter &painter) const;
-  void setProgress() const;
-  void setupProgressBar();
+    void findCSV();
+    void setupOptimizer(const QString&);
+    void drawStocks(QPainter& painter) const;
+    void setProgress() const;
+    void setupProgressBar();
 };
 
 #endif // CUTOPTIMIZER_DISPLAY_H
