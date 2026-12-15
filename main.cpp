@@ -1,12 +1,7 @@
 #include <QApplication>
-#include <QPainter>
-#include <QWidget>
-#include <iostream>
-#include <regex>
-#include <string>
+
 
 #include "gui/gui.h"
-#include "optimizer/optimize.h"
 
 int main(int argc, char* argv[])
 {

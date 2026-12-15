@@ -9,8 +9,8 @@
 #include <string>
 #include <utility>
 
-int convertTo32(float value);
-std::string print32nds(int data);
+static int convertTo32(float value);
+static std::string print32nds(int data);
 
 Optimize::Optimize(const std::string& filePath)
 {
@@ -75,8 +75,6 @@ void Optimize::addStock(std::string label, const float length,
         stocks.push_back(newPanel);
         nextPartID = nextPartID + 1;
     }
-
-    std::cout << "stock added" << std::endl;
 }
 
 std::vector<panel> Optimize::getStocks() const { return stocks; }
@@ -131,7 +129,7 @@ void Optimize::print() const
     }
 }
 
-// Helper Funcions
+// Helper Functions
 // Takes a float and converts it to number of 1/32 rounding up
 int convertTo32(const float value)
 {
