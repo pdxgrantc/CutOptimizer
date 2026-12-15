@@ -75,6 +75,8 @@ void Optimize::addStock(std::string label, const float length,
         stocks.push_back(newPanel);
         nextPartID = nextPartID + 1;
     }
+
+    std::cout << "stock added" << std::endl;
 }
 
 std::vector<panel> Optimize::getStocks() const { return stocks; }

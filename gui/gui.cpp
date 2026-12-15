@@ -56,7 +56,7 @@ void GUI::paintEvent(QPaintEvent* event)
  */
 void GUI::findCSV()
 {
-    /* TODO uncomment once finished to allow dialogue
+    /* NOTE uncomment once finished to allow dialogue
     filename = QFileDialog::getOpenFileName(
         this,
         "Select File",
@@ -79,7 +79,7 @@ void GUI::setupOptimizer(const QString& filePath)
 {
     // Read and process csv data
     // Try to create the optimizer with the filename
-    // TODO handle error if the csv is incorrect for some reason
+    // NOTE handle error if the csv is incorrect for some reason
     try
     {
         optimizer = new Optimize(filePath.toStdString());
