@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CUTOPTIMIZER_FILE_OPTIMIZE_H
+#define CUTOPTIMIZER_FILE_OPTIMIZE_H
 
 #include <string>
 #include <vector>
@@ -7,23 +8,27 @@
 struct panel;
 struct rawPanelData;
 
+// Aliases for increased readability
+using PartID = uint32_t;
+
 class Optimize
 {
 public:
-    explicit Optimize(const std::string& filename);
+    explicit Optimize(const std::string& filePath);
     std::string getName();
 
     // panel operations
     // stocks
-    void addStock(panel& data);
+    void addStock(std::string label, float length, float width,
+                  char grainDirection, int count);
     // parts
-    void addPart(panel& data);
+    void addPart(std::string label, float length, float width,
+                 char grainDirection, int count);
     void print() const;
-    int getProgress() const;
+    [[nodiscard]] int getProgress() const;
     void setProgress(int);
-    std::vector<panel> getStocks() const;
-    std::vector<panel> getParts() const;
-
+    [[nodiscard]] std::vector<panel> getStocks() const;
+    [[nodiscard]] std::vector<panel> getParts() const;
 
 private:
     std::string name;
@@ -32,15 +37,21 @@ private:
     std::vector<panel> stocks;
     std::vector<panel> parts;
     void processLine(const std::string& line);
+    PartID nextStockID = 1;
+    PartID nextPartID = 1;
 };
 
-struct panel // holds data for a part to be cut or a stock sheet to use.
+// holds validated data for a part to be cut or a stock sheet to use
+// height and widths will now be defined as the number of 32nds in order for
+// them to be an int
+struct panel
 {
-    std::string label; // Human readable name/label
-    float length;
-    float width;
+    PartID id;
+    std::string label; // Human-readable name/label
+    int length;
+    int width;
     char grainDirection;
-    float area;
+    int area;
 };
 
 struct rawPanelData
@@ -52,3 +63,5 @@ struct rawPanelData
     char grainDirection;
     bool isValid;
 };
+
+#endif // CUTOPTIMIZER_FILE_OPTIMIZE_H

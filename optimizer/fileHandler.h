@@ -6,14 +6,16 @@
  * @date 2026-10-25
  */
 
-#ifndef CUTOPTIMIZER_FILEHANDLER_H
-#define CUTOPTIMIZER_FILEHANDLER_H
+#ifndef CUTOPTIMIZER_FILE_HANDLER_H
+#define CUTOPTIMIZER_FILE_HANDLER_H
 
 #include <string>
 
 #include "optimize.h"
 
 void readLines(std::ifstream file);
-rawPanelData validateLine(const std::string&, const std::string&, const std::string&, const std::string&, std::string);
+rawPanelData validateLine(const std::string&, const std::string&,
+                          const std::string&, const std::string&,
+                          std::string);
 
-#endif //CUTOPTIMIZER_FILEHANDLER_H
+#endif // CUTOPTIMIZER_FILE_HANDLER_H

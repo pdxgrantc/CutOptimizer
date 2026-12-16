@@ -1,17 +1,16 @@
-//
-// Created by Grant on 10/25/2026.
-//
+#ifndef CUTOPTIMIZER_FILE_HANDLER_CPP
+#define CUTOPTIMIZER_FILE_HANDLER_CPP
 
+#include <iostream>
+#include <optional>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
-#include <sstream>
-#include <iostream>
-#include <optional>
 
-#include "optimize.h"
 #include "fileHandler.h"
+#include "optimize.h"
 
 // Helper functions
 static std::optional<float> stringToFloat(const std::string& str);
@@ -34,40 +33,22 @@ void Optimize::processLine(const std::string& line)
     }
     else if (tokens.at(0) == "P") // Part Line
     {
-        rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3), tokens.at(4), tokens.at(5));
+        rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
+                                         tokens.at(4), tokens.at(5));
         if (data.isValid)
         {
-            panel newPanel;
-            newPanel.length = data.length;
-            newPanel.width = data.width;
-            newPanel.grainDirection = data.grainDirection;
-            newPanel.label = data.label;
-
-            // Add panels
-            for (int i = 0; i < data.count; i++)
-            {
-                // add part to the vector
-                addPart(newPanel);
-            }
+            addPart(data.label, data.length, data.width, data.grainDirection,
+                    data.count);
         }
     }
     else if (tokens.at(0) == "S") // Stock Line
     {
-        rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3), tokens.at(4), tokens.at(5));
+        rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
+                                         tokens.at(4), tokens.at(5));
         if (data.isValid)
         {
-            panel newPanel;
-            newPanel.length = data.length;
-            newPanel.width = data.width;
-            newPanel.grainDirection = data.grainDirection;
-            newPanel.label = data.label;
-
-            // Add panels
-            for (int i = 0; i < data.count; i++)
-            {
-                // add part to the vector
-                addStock(newPanel);
-            }
+            addStock(data.label, data.length, data.width, data.grainDirection,
+                     data.count);
         }
     }
     else if (tokens.at(0) == "K") // Kerf
@@ -86,9 +67,10 @@ void Optimize::processLine(const std::string& line)
 }
 
 // takes panel input parameters and then returns a struct with processed data.
-// Value isValid within the struct will signify if there are input errors or invalid values telling
-rawPanelData validateLine(const std::string& index1, const std::string& index2, const std::string& index3,
-                          const std::string& index4,
+// Value isValid within the struct will signify if there are input errors or
+// invalid values telling
+rawPanelData validateLine(const std::string& index1, const std::string& index2,
+                          const std::string& index3, const std::string& index4,
                           std::string index5)
 {
     rawPanelData data;
@@ -171,3 +153,5 @@ std::optional<float> stringToFloat(const std::string& str)
         return std::nullopt;
     }
 }
+
+#endif // CUTOPTIMIZER_FILE_HANDLER_CPP

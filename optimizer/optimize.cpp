@@ -1,11 +1,17 @@
-#pragma once
+#ifndef CUTOPTIMIZER_FILE_OPTIMIZE_CPP
+#define CUTOPTIMIZER_FILE_OPTIMIZE_CPP
 
 #include "optimize.h"
 
-#include <string>
+#include <algorithm>
 #include <fstream>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
+#include <string>
+#include <utility>
+
+static int convertTo32(float value);
+static std::string print32nds(int data);
 
 Optimize::Optimize(const std::string& filePath)
 {
@@ -14,9 +20,7 @@ Optimize::Optimize(const std::string& filePath)
 
     if (!csv.is_open())
     {
-        throw std::runtime_error(
-            "Could not open file: " + filePath
-        );
+        throw std::runtime_error("Could not open file: " + filePath);
     }
 
     // Read data from csv
@@ -27,34 +31,56 @@ Optimize::Optimize(const std::string& filePath)
     }
 
     csv.close();
+
+    // Sort arrays by area
+    std::ranges::sort(parts, std::ranges::greater{}, &panel::area);
+    std::ranges::sort(stocks, std::ranges::greater{}, &panel::area);
 }
 
-std::string Optimize::getName()
+std::string Optimize::getName() { return name; }
+
+void Optimize::addPart(std::string label, const float length, const float width,
+                       const char grainDirection, const int count)
 {
-    return name;
+    // Define struct values
+    panel newPanel;
+    newPanel.label = std::move(label);
+    newPanel.length = convertTo32(length);
+    newPanel.width = convertTo32(width);
+    newPanel.grainDirection = grainDirection;
+    newPanel.area = newPanel.length * newPanel.width;
+    // Push for number of parts
+    for (int i = 0; i < count; i++)
+    {
+        newPanel.id = nextPartID;
+        parts.push_back(newPanel);
+        nextPartID = nextPartID + 1;
+    }
 }
 
-void Optimize::addPart(panel& data)
+void Optimize::addStock(std::string label, const float length,
+                        const float width, const char grainDirection,
+                        const int count)
 {
-    data.area = data.length * data.width;
-    parts.push_back(data);
+    // Define struct values
+    panel newPanel;
+    newPanel.label = std::move(label);
+    newPanel.length = convertTo32(length);
+    newPanel.width = convertTo32(width);
+    newPanel.grainDirection = grainDirection;
+    newPanel.area = newPanel.length * newPanel.width;
+    // Push for number of parts
+    for (int i = 0; i < count; i++)
+    {
+        newPanel.id = nextPartID;
+        stocks.push_back(newPanel);
+        nextPartID = nextPartID + 1;
+    }
 }
 
-void Optimize::addStock(panel& data)
-{
-    data.area = data.length * data.width;
-    stocks.push_back(data);
-}
+std::vector<panel> Optimize::getStocks() const { return stocks; }
 
-std::vector<panel> Optimize::getStocks() const
-{
-    return stocks;
-}
-
-std::vector<panel> Optimize::getParts() const
-{
-    return parts;
-}
+std::vector<panel> Optimize::getParts() const { return parts; }
 
 void Optimize::setProgress(int newProgress)
 {
@@ -64,20 +90,29 @@ void Optimize::setProgress(int newProgress)
     }
 }
 
-int Optimize::getProgress() const
-{
-    return progress;
-}
+int Optimize::getProgress() const { return progress; }
 
 static void printItem(const panel& data)
 {
-    std::cout << std::left
-        << std::setw(25) << data.label
-        << "length: " << std::setw(10) << data.length
-        << "width: " << std::setw(10) << data.width
-        << "area: " << std::setw(10) << data.area
-        << "grain direction: " << data.grainDirection
-        << '\n';
+    std::cout << std::left << "ID: " << std::setw(4) << data.id << std::setw(25) << data.label
+        << "length: " << std::setw(12) << print32nds(data.length)
+        << "width: " << std::setw(12)
+        << print32nds(data.width)
+        //<< "area: " << std::setw(10) << data.area
+        << "grain direction: " << data.grainDirection << '\n';
+}
+
+std::string print32nds(int data)
+{
+    int fractionalComponent = data % 32;
+    const int wholeComponent = (data - fractionalComponent) / 32;
+
+    if (fractionalComponent != 0)
+    {
+        return std::to_string(wholeComponent) + " " +
+            std::to_string(fractionalComponent) + "/32";
+    }
+    return std::to_string(wholeComponent);
 }
 
 void Optimize::print() const
@@ -93,3 +128,13 @@ void Optimize::print() const
         printItem(part);
     }
 }
+
+// Helper Functions
+// Takes a float and converts it to number of 1/32 rounding up
+int convertTo32(const float value)
+{
+    // Round up to the nearest 32nd of an inch
+    return static_cast<int>(std::ceil(value * 32.0f));
+}
+
+#endif // CUTOPTIMIZER_FILE_OPTIMIZE_CPP

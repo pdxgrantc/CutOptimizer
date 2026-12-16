@@ -1,25 +1,22 @@
-//
-// Created by Grant on 11/2/2026.
-//
+#ifndef CUTOPTIMIZER_FILE_GUI_H
+#define CUTOPTIMIZER_FILE_GUI_H
 
-#ifndef CUTOPTIMIZER_DISPLAY_H
-#define CUTOPTIMIZER_DISPLAY_H
-
-#include <QPushButton>
-#include <QProgressBar>
-#include <QStyleOptionButton>
 #include "../optimizer/optimize.h"
+#include <QProgressBar>
+#include <QPushButton>
+#include <QStyleOptionButton>
 
-class GUI : public QWidget {
+class GUI : public QWidget
+{
 public:
     explicit GUI(QWidget* parent = nullptr);
     ~GUI() override;
 
 protected:
-    void paintEvent(QPaintEvent* event);
+    void paintEvent(QPaintEvent* event) override;
 
 private:
-    Optimize *optimizer = nullptr;
+    Optimize* optimizer = nullptr;
     QString filename; // used to save the csv filepath upon import
     QLabel* progressLabel = nullptr;
 
@@ -34,4 +31,4 @@ private:
     void setupProgressBar();
 };
 
-#endif //CUTOPTIMIZER_DISPLAY_H
+#endif // CUTOPTIMIZER_FILE_GUI_H

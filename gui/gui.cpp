@@ -1,7 +1,8 @@
-#pragma once
+#ifndef CUTOPTIMIZER_FILE_GUI_CPP
+#define CUTOPTIMIZER_FILE_GUI_CPP
 
 /**
- * @file display.cpp
+ * @file gui.cpp
  * @brief Window management for Cut List Optimizer
  *
  * @details
@@ -12,22 +13,20 @@
  */
 
 #include <QApplication>
+#include <QColor>
 #include <QFileDialog>
 #include <QLabel>
-#include <QProgressBar>
-#include <QColor>
-#include <vector>
 #include <iostream>
+#include <vector>
 
-#include <QWidget>
 #include <QPainter>
+#include <QWidget>
 #include <string>
 
 #include "../optimizer/optimize.h"
 #include "gui.h"
 
-GUI::GUI(QWidget* parent)
-    : QWidget(parent)
+GUI::GUI(QWidget* parent) : QWidget(parent)
 {
     // QT constructor
     // Create import button
@@ -49,7 +48,7 @@ GUI::~GUI()
 void GUI::paintEvent(QPaintEvent* event)
 {
     QPainter painter(this);
-    //drawStocks(painter, optimize);
+    // drawStocks(painter, optimize);
 }
 
 /*
@@ -57,7 +56,7 @@ void GUI::paintEvent(QPaintEvent* event)
  */
 void GUI::findCSV()
 {
-    /* TODO uncomment once finished to allow dialogue
+    /* NOTE uncomment once finished to allow dialogue
     filename = QFileDialog::getOpenFileName(
         this,
         "Select File",
@@ -78,10 +77,9 @@ void GUI::findCSV()
 
 void GUI::setupOptimizer(const QString& filePath)
 {
-
     // Read and process csv data
     // Try to create the optimizer with the filename
-    // TODO handle error if the csv is incorrect for some reason
+    // NOTE handle error if the csv is incorrect for some reason
     try
     {
         optimizer = new Optimize(filePath.toStdString());
@@ -134,7 +132,8 @@ void GUI::drawStocks(QPainter& painter) const
 
     int y = 50;
 
-    for (const auto& stock : stocks) {
+    for (const auto& stock : stocks)
+    {
         constexpr int x = 50;
         painter.setPen(Qt::black);
         painter.setBrush(Qt::green);
@@ -143,9 +142,10 @@ void GUI::drawStocks(QPainter& painter) const
 
         // Normalize height and width to for a 1000 length
         constexpr float normalizedLength = 1000;
-        const float normalizedWidth = stock.width * (normalizedLength / stock.length);
+        const float normalizedWidth = static_cast<float>(stock.width) * (normalizedLength / static_cast<float>(stock.
+            length));
 
-        QRectF rect(x, y,normalizedLength, normalizedWidth);
+        QRectF rect(x, y, normalizedLength, normalizedWidth);
         painter.drawRect(rect);
 
         Qt::Alignment alignment = Qt::AlignCenter;
@@ -155,3 +155,5 @@ void GUI::drawStocks(QPainter& painter) const
         y += static_cast<int>(normalizedWidth) + 20;
     }
 }
+
+#endif // CUTOPTIMIZER_FILE_GUI_CPP
