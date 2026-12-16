@@ -14,7 +14,7 @@ using PartID = uint32_t;
 class Optimize
 {
 public:
-    explicit Optimize(const std::string& filename);
+    explicit Optimize(const std::string& filePath);
     std::string getName();
 
     // panel operations
@@ -25,7 +25,7 @@ public:
     void addPart(std::string label, float length, float width,
                  char grainDirection, int count);
     void print() const;
-    int getProgress() const;
+    [[nodiscard]] int getProgress() const;
     void setProgress(int);
     [[nodiscard]] std::vector<panel> getStocks() const;
     [[nodiscard]] std::vector<panel> getParts() const;
