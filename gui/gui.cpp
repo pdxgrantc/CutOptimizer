@@ -2,7 +2,7 @@
 #define CUTOPTIMIZER_FILE_GUI_CPP
 
 /**
- * @file display.cpp
+ * @file gui.cpp
  * @brief Window management for Cut List Optimizer
  *
  * @details
@@ -16,7 +16,6 @@
 #include <QColor>
 #include <QFileDialog>
 #include <QLabel>
-#include <QProgressBar>
 #include <iostream>
 #include <vector>
 
@@ -143,8 +142,8 @@ void GUI::drawStocks(QPainter& painter) const
 
         // Normalize height and width to for a 1000 length
         constexpr float normalizedLength = 1000;
-        const float normalizedWidth =
-            stock.width * (normalizedLength / stock.length);
+        const float normalizedWidth = static_cast<float>(stock.width) * (normalizedLength / static_cast<float>(stock.
+            length));
 
         QRectF rect(x, y, normalizedLength, normalizedWidth);
         painter.drawRect(rect);
