@@ -2,12 +2,17 @@
   "name": "cutoptimizer",
   "version-string": "0.1.0",
   "dependencies": [
-    {
-      "name": "qtbase",
-      "features": [
-        "widgets"
-      ]
-    }
+  {
+    "name": "qtbase",
+    "default-features": false,
+    "features": ["widgets"]
+  },
+  {
+    "name": "qtbase",
+    "default-features": false,
+    "features": ["xcb", "fontconfig"],
+    "platform": "linux"
+  }
   ],
   "builtin-baseline": "5ef5ee3dbcee8f02d9714d0559bb158cf04f2a2b"
 }
