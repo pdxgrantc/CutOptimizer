@@ -31,4 +31,4 @@ private:
     void setupProgressBar();
 };
 
-#endif // CUTOPTIMIZER_DISPLAY_H
+#endif // CUTOPTIMIZER_FILE_GUI_H
