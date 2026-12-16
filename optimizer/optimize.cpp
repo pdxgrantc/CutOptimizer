@@ -93,8 +93,7 @@ int Optimize::getProgress() const { return progress; }
 
 static void printItem(const panel& data)
 {
-    std::string idStr = std::to_string(data.id) + ": ";
-    std::cout << std::left << std::setw(5) << idStr << std::setw(25) << data.label
+    std::cout << std::left << "ID: " << std::setw(4) << data.id << std::setw(25) << data.label
         << "length: " << std::setw(12) << print32nds(data.length)
         << "width: " << std::setw(12)
         << print32nds(data.width)
