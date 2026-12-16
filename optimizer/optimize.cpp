@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CUTOPTIMIZER_FILE_OPTIMIZE_CPP
+#define CUTOPTIMIZER_FILE_OPTIMIZE_CPP
 
 #include "optimize.h"
 
@@ -135,3 +136,5 @@ int convertTo32(const float value)
     // Round up to the nearest 32nd of an inch
     return static_cast<int>(std::ceil(value * 32.0f));
 }
+
+#endif // CUTOPTIMIZER_FILE_OPTIMIZE_CPP

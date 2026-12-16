@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CUTOPTIMIZER_FILE_OPTIMIZE_H
+#define CUTOPTIMIZER_FILE_OPTIMIZE_H
 
 #include <string>
 #include <vector>
@@ -62,3 +63,5 @@ struct rawPanelData
     char grainDirection;
     bool isValid;
 };
+
+#endif // CUTOPTIMIZER_FILE_OPTIMIZE_H

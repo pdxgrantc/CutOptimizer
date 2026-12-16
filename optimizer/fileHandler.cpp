@@ -1,6 +1,5 @@
-//
-// Created by Grant on 10/25/2026.
-//
+#ifndef CUTOPTIMIZER_FILE_HANDLER_CPP
+#define CUTOPTIMIZER_FILE_HANDLER_CPP
 
 #include <iostream>
 #include <optional>
@@ -154,3 +153,5 @@ std::optional<float> stringToFloat(const std::string& str)
         return std::nullopt;
     }
 }
+
+#endif // CUTOPTIMIZER_FILE_HANDLER_CPP

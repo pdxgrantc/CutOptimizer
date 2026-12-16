@@ -1,9 +1,5 @@
-//
-// Created by Grant on 11/2/2026.
-//
-
-#ifndef CUTOPTIMIZER_DISPLAY_H
-#define CUTOPTIMIZER_DISPLAY_H
+#ifndef CUTOPTIMIZER_FILE_GUI_H
+#define CUTOPTIMIZER_FILE_GUI_H
 
 #include "../optimizer/optimize.h"
 #include <QProgressBar>

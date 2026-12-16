@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CUTOPTIMIZER_FILE_GUI_CPP
+#define CUTOPTIMIZER_FILE_GUI_CPP
 
 /**
  * @file display.cpp
@@ -155,3 +156,5 @@ void GUI::drawStocks(QPainter& painter) const
         y += static_cast<int>(normalizedWidth) + 20;
     }
 }
+
+#endif // CUTOPTIMIZER_FILE_GUI_CPP
