@@ -128,7 +128,7 @@ void GUI::setProgress() const
 
 void GUI::drawStocks(QPainter& painter) const
 {
-    const std::vector<panel> stocks = optimizer->getStocks();
+    const std::vector<stock> stocks = optimizer->getStocks();
 
     int y = 50;
 

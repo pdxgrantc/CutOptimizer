@@ -14,7 +14,7 @@
 static int convertTo32(float value);
 static std::string print32nds(int data);
 
-Optimize::Optimize(const std::string &filePath)
+Optimize::Optimize(const std::string& filePath)
 {
     // Validate file and open for reading
     std::ifstream csv(filePath.c_str());
@@ -33,11 +33,22 @@ Optimize::Optimize(const std::string &filePath)
 
     csv.close();
 
-    // Sort arrays by area
-    std::sort(parts.begin(), parts.end(), [](const panel &a, const panel &b)
-              { return a.area > b.area; });
-    std::sort(stocks.begin(), stocks.end(), [](const panel &a, const panel &b)
-              { return a.area > b.area; });
+    sortPanelsByArea();
+
+    // Sum areas in the stocks and parts and save value
+
+    for (const auto& stock : stocks)
+    {
+        totalStockArea = totalStockArea + (stock.length * stock.width);
+    }
+
+    for (const auto& part : parts)
+    {
+        totalStockArea = totalStockArea + (part.length * part.width);
+    }
+
+    // Set the shortest values
+    recalculateSmallestValues();
 }
 
 std::string Optimize::getName() { return name; }
@@ -46,7 +57,7 @@ void Optimize::addPart(std::string label, const float length, const float width,
                        const char grainDirection, const int count)
 {
     // Define struct values
-    panel newPanel;
+    part newPanel;
     newPanel.label = std::move(label);
     newPanel.length = convertTo32(length);
     newPanel.width = convertTo32(width);
@@ -63,15 +74,16 @@ void Optimize::addPart(std::string label, const float length, const float width,
 
 void Optimize::addStock(std::string label, const float length,
                         const float width, const char grainDirection,
-                        const int count)
+                        const int count, const bool original)
 {
     // Define struct values
-    panel newPanel;
+    stock newPanel;
     newPanel.label = std::move(label);
     newPanel.length = convertTo32(length);
     newPanel.width = convertTo32(width);
     newPanel.grainDirection = grainDirection;
     newPanel.area = newPanel.length * newPanel.width;
+    newPanel.original = original;
     // Push for number of parts
     for (int i = 0; i < count; i++)
     {
@@ -81,11 +93,32 @@ void Optimize::addStock(std::string label, const float length,
     }
 }
 
-std::vector<panel> Optimize::getStocks() const { return stocks; }
+void Optimize::addStock(std::string label, const int length,
+                        const int width, const char grainDirection,
+                        const int count, const bool original)
+{
+    // Define struct values
+    stock newPanel;
+    newPanel.label = std::move(label);
+    newPanel.length = length;
+    newPanel.width = width;
+    newPanel.grainDirection = grainDirection;
+    newPanel.area = newPanel.length * newPanel.width;
+    newPanel.original = original;
+    // Push for number of parts
+    for (int i = 0; i < count; i++)
+    {
+        newPanel.id = nextPartID;
+        stocks.push_back(newPanel);
+        nextPartID = nextPartID + 1;
+    }
+}
 
-std::vector<panel> Optimize::getParts() const { return parts; }
+std::vector<stock> Optimize::getStocks() const { return stocks; }
 
-void Optimize::setProgress(int newProgress)
+std::vector<part> Optimize::getParts() const { return parts; }
+
+void Optimize::setProgress(const int newProgress)
 {
     if ((newProgress >= 0) && (newProgress <= 100))
     {
@@ -95,25 +128,24 @@ void Optimize::setProgress(int newProgress)
 
 int Optimize::getProgress() const { return progress; }
 
-static void printItem(const panel &data)
+static void printItem(const panel& data)
 {
     std::cout << std::left << "ID: " << std::setw(4) << data.id << std::setw(25) << data.label
-              << "length: " << std::setw(12) << print32nds(data.length)
-              << "width: " << std::setw(12)
-              << print32nds(data.width)
-              //<< "area: " << std::setw(10) << data.area
-              << "grain direction: " << data.grainDirection << '\n';
+        << "length: " << std::setw(12) << print32nds(data.length)
+        << "width: " << std::setw(12)
+        << print32nds(data.width)
+        << "grain direction: " << data.grainDirection << '\n';
 }
 
-std::string print32nds(int data)
+std::string print32nds(const int data)
 {
-    int fractionalComponent = data % 32;
+    const int fractionalComponent = data % 32;
     const int wholeComponent = (data - fractionalComponent) / 32;
 
     if (fractionalComponent != 0)
     {
         return std::to_string(wholeComponent) + " " +
-               std::to_string(fractionalComponent) + "/32";
+            std::to_string(fractionalComponent) + "/32";
     }
     return std::to_string(wholeComponent);
 }
@@ -121,12 +153,12 @@ std::string print32nds(int data)
 void Optimize::print() const
 {
     std::cout << "Stock count: " << stocks.size() << '\n';
-    for (const auto &stock : stocks)
+    for (const auto& stock : stocks)
     {
         printItem(stock);
     }
     std::cout << "\nPart count: " << parts.size() << '\n';
-    for (const auto &part : parts)
+    for (const auto& part : parts)
     {
         printItem(part);
     }
@@ -138,6 +170,104 @@ int convertTo32(const float value)
 {
     // Round up to the nearest 32nd of an inch
     return static_cast<int>(std::ceil(value * 32.0f));
+}
+
+void Optimize::findFirstFit()
+{
+    // Gets the first unused panel and then the first unused stock and checks them
+    for (int i = 0; i < stocks.size(); i++) // stocks array
+    {
+        for (int j = 0; j < parts.size(); j++) // parts array
+        {
+            if (canFit(i, j))
+            {
+                // cache part and stock
+                stock s = stocks[i];
+                part p = parts[j];
+
+                // cut out stock and save new parts
+                stock stock1, stock2;
+
+                /*
+                 * stock 1, stock 1
+                 * part   , stock 2
+                 *
+                 * height is width
+                 */
+
+                // add stock1
+                // confirm width is larger than the smallest known
+                if ((s.width - p.width - kerf) >= smallestWidth)
+                {
+                    const std::string newStockLabel = s.label + "1";
+                    addStock(newStockLabel, s.length, s.width - p.width - kerf, s.grainDirection, 1,
+                             false);
+                }
+
+                // Add stock 2
+                if (((s.width - p.width - kerf) >= smallestWidth) && ((s.length - p.length - kerf) >= smallestLength))
+                {
+                    const std::string newStockLabel = s.label + "2";
+                    addStock(newStockLabel, s.length - p.length - kerf, s.width - p.width - kerf, s.grainDirection, 1,
+                             false);
+                }
+
+                // Move stock to used array
+                usedStocks.push_back(std::move(stocks[j]));
+                stocks.erase(stocks.begin() + j);
+
+                // Move part to used array
+                usedParts.push_back(std::move(parts[j]));
+                parts.erase(parts.begin() + j);
+
+                // find the smallest values
+                recalculateSmallestValues();
+                // Sort arrays
+                sortPanelsByArea();
+            }
+        }
+    }
+}
+
+bool Optimize::canFit(const int partIndex, const int stockIndex) const
+{
+    // Check if the part at the given indexes have a valid fit
+    if ((parts.at(partIndex).length <= stocks.at(stockIndex).length) && (parts.at(partIndex).width <= stocks.
+        at(stockIndex).width))
+    {
+        // Part fits
+        return true;
+    }
+    // Can't fit
+    return false;
+}
+
+void Optimize::recalculateSmallestValues()
+{
+    for (const auto& part : parts)
+    {
+        if (part.length < smallestLength)
+        {
+            smallestLength = part.length;
+        }
+        if (part.width < smallestWidth)
+        {
+            smallestWidth = part.width;
+        }
+    }
+}
+
+void Optimize::sortPanelsByArea()
+{
+    // Sort arrays by area
+    std::sort(parts.begin(), parts.end(), [](const panel& a, const panel& b)
+    {
+        return a.area > b.area;
+    });
+    std::sort(stocks.begin(), stocks.end(), [](const panel& a, const panel& b)
+    {
+        return a.area > b.area;
+    });
 }
 
 #endif // CUTOPTIMIZER_FILE_OPTIMIZE_CPP

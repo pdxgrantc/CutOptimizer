@@ -33,8 +33,8 @@ void Optimize::processLine(const std::string& line)
     }
     else if (tokens.at(0) == "P") // Part Line
     {
-        rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
-                                         tokens.at(4), tokens.at(5));
+        rawPanel data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
+                                     tokens.at(4), tokens.at(5));
         if (data.isValid)
         {
             addPart(data.label, data.length, data.width, data.grainDirection,
@@ -43,12 +43,12 @@ void Optimize::processLine(const std::string& line)
     }
     else if (tokens.at(0) == "S") // Stock Line
     {
-        rawPanelData data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
-                                         tokens.at(4), tokens.at(5));
+        rawPanel data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
+                                     tokens.at(4), tokens.at(5));
         if (data.isValid)
         {
             addStock(data.label, data.length, data.width, data.grainDirection,
-                     data.count);
+                     data.count, true); 
         }
     }
     else if (tokens.at(0) == "K") // Kerf
@@ -69,11 +69,11 @@ void Optimize::processLine(const std::string& line)
 // takes panel input parameters and then returns a struct with processed data.
 // Value isValid within the struct will signify if there are input errors or
 // invalid values telling
-rawPanelData validateLine(const std::string& index1, const std::string& index2,
-                          const std::string& index3, const std::string& index4,
-                          std::string index5)
+rawPanel validateLine(const std::string& index1, const std::string& index2,
+                      const std::string& index3, const std::string& index4,
+                      std::string index5)
 {
-    rawPanelData data;
+    rawPanel data;
     const auto l = stringToFloat(index1);
     const auto w = stringToFloat(index2);
 
