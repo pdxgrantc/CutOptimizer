@@ -34,8 +34,10 @@ Optimize::Optimize(const std::string &filePath)
     csv.close();
 
     // Sort arrays by area
-    std::ranges::sort(parts, std::ranges::greater{}, &panel::area);
-    std::ranges::sort(stocks, std::ranges::greater{}, &panel::area);
+    std::sort(parts.begin(), parts.end(), [](const panel &a, const panel &b)
+              { return a.area > b.area; });
+    std::sort(stocks.begin(), stocks.end(), [](const panel &a, const panel &b)
+              { return a.area > b.area; });
 }
 
 std::string Optimize::getName() { return name; }
