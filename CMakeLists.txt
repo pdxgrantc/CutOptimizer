@@ -20,3 +20,13 @@ add_subdirectory(gui)
 add_executable(CutOptimizer main.cpp)
 
 target_link_libraries(CutOptimizer PRIVATE gui)
+
+if(WIN32 AND TARGET Qt6::QWindowsIntegrationPlugin)
+    add_custom_command(TARGET CutOptimizer POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+            "$<TARGET_FILE_DIR:CutOptimizer>/platforms"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "$<TARGET_FILE:Qt6::QWindowsIntegrationPlugin>"
+            "$<TARGET_FILE_DIR:CutOptimizer>/platforms/"
+    )
+endif()
