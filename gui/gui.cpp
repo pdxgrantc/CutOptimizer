@@ -90,7 +90,7 @@ void GUI::setupOptimizer(const QString& filePath)
     }
 
     // Pull project name from the csv if it exists
-    const std::string csvName = optimizer->getName();
+    const std::string csvName = "Test"; // optimizer->getName();
     std::string windowName = "Cut Optimizer";
     if (!csvName.empty())
     {
@@ -101,7 +101,7 @@ void GUI::setupOptimizer(const QString& filePath)
     setWindowTitle(QString::fromStdString(windowName));
 
     // log data to terminal
-    optimizer->print();
+    //optimizer->print();
 }
 
 void GUI::setupProgressBar()

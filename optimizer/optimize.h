@@ -45,9 +45,10 @@ private:
     std::vector<part> usedParts;
     void processLine(const std::string& line);
     [[nodiscard]] bool canFit(int partIndex, int stockIndex) const;
-    void findFirstFit();
+    bool findFirstFit();
     void recalculateSmallestValues();
     void sortPanelsByArea();
+    void runOptimization();
     PartID nextStockID = 1;
     PartID nextPartID = 1;
     int totalPartArea;
