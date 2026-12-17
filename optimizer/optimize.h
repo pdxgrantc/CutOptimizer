@@ -3,18 +3,19 @@
 
 #include <string>
 #include <vector>
+#include <cstdint>
 
 // Forward Declarations
 struct panel;
 struct rawPanelData;
 
 // Aliases for increased readability
-using PartID = uint32_t;
+using PartID = std::uint32_t;
 
 class Optimize
 {
 public:
-    explicit Optimize(const std::string& filePath);
+    explicit Optimize(const std::string &filePath);
     std::string getName();
 
     // panel operations
@@ -36,7 +37,7 @@ private:
     int progress{0};
     std::vector<panel> stocks;
     std::vector<panel> parts;
-    void processLine(const std::string& line);
+    void processLine(const std::string &line);
     PartID nextStockID = 1;
     PartID nextPartID = 1;
 };

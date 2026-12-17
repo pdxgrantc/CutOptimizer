@@ -9,11 +9,12 @@
 #include <iostream>
 #include <string>
 #include <utility>
+#include <cmath>
 
 static int convertTo32(float value);
 static std::string print32nds(int data);
 
-Optimize::Optimize(const std::string& filePath)
+Optimize::Optimize(const std::string &filePath)
 {
     // Validate file and open for reading
     std::ifstream csv(filePath.c_str());
@@ -92,14 +93,14 @@ void Optimize::setProgress(int newProgress)
 
 int Optimize::getProgress() const { return progress; }
 
-static void printItem(const panel& data)
+static void printItem(const panel &data)
 {
     std::cout << std::left << "ID: " << std::setw(4) << data.id << std::setw(25) << data.label
-        << "length: " << std::setw(12) << print32nds(data.length)
-        << "width: " << std::setw(12)
-        << print32nds(data.width)
-        //<< "area: " << std::setw(10) << data.area
-        << "grain direction: " << data.grainDirection << '\n';
+              << "length: " << std::setw(12) << print32nds(data.length)
+              << "width: " << std::setw(12)
+              << print32nds(data.width)
+              //<< "area: " << std::setw(10) << data.area
+              << "grain direction: " << data.grainDirection << '\n';
 }
 
 std::string print32nds(int data)
@@ -110,7 +111,7 @@ std::string print32nds(int data)
     if (fractionalComponent != 0)
     {
         return std::to_string(wholeComponent) + " " +
-            std::to_string(fractionalComponent) + "/32";
+               std::to_string(fractionalComponent) + "/32";
     }
     return std::to_string(wholeComponent);
 }
@@ -118,12 +119,12 @@ std::string print32nds(int data)
 void Optimize::print() const
 {
     std::cout << "Stock count: " << stocks.size() << '\n';
-    for (const auto& stock : stocks)
+    for (const auto &stock : stocks)
     {
         printItem(stock);
     }
     std::cout << "\nPart count: " << parts.size() << '\n';
-    for (const auto& part : parts)
+    for (const auto &part : parts)
     {
         printItem(part);
     }
