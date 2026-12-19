@@ -19,9 +19,7 @@ class Optimize
 public:
     explicit Optimize(const std::string& filePath);
     std::string getName();
-
-    // panel operations
-    // stocks
+    void runOptimization();
     void addStock(std::string label, float length, float width,
                   char grainDirection, int count, bool original);
     void addStock(std::string label, int length, int width,
@@ -43,18 +41,19 @@ private:
     std::vector<part> parts;
     std::vector<stock> usedStocks;
     std::vector<part> usedParts;
-    void processLine(const std::string& line);
-    [[nodiscard]] bool canFit(int partIndex, int stockIndex) const;
-    bool findFirstFit();
-    void recalculateSmallestValues();
-    void sortPanelsByArea();
-    void runOptimization();
+
     PartID nextStockID = 1;
     PartID nextPartID = 1;
     int totalPartArea;
     int totalStockArea;
+    float utilization{};
     int smallestWidth;
     int smallestLength;
+
+    void processLine(const std::string& line);
+    [[nodiscard]] bool canFit(int partIndex, int stockIndex) const;
+    void calculateSmallestHW();
+    void sortPanelsByArea();
 };
 
 // holds validated data for a part to be cut or a stock sheet to use

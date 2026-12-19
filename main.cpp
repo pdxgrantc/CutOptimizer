@@ -8,7 +8,7 @@ int main(int argc, char* argv[])
     QApplication app(argc, argv);
 
     GUI window;
-    window.resize(1900, 1000);
+    window.resize(1400, 800);
     window.setWindowTitle("Cut Optimizer");
     window.show();
 

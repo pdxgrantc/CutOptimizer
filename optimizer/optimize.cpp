@@ -33,10 +33,8 @@ Optimize::Optimize(const std::string& filePath)
 
     csv.close();
 
-    // Set the shortest values
-    recalculateSmallestValues();
-
-    print();
+    // Find the shortest part height and width
+    calculateSmallestHW();
 
     sortPanelsByArea();
 
@@ -55,17 +53,12 @@ Optimize::Optimize(const std::string& filePath)
     */
 
     // Run optimization
-    runOptimization();
+    //runOptimization();
 }
 
 void Optimize::runOptimization()
 {
-    findFirstFit();
-    findFirstFit();
-    {
-    }
     print();
-
     /*
     if (parts.empty())
     {
@@ -157,11 +150,9 @@ int Optimize::getProgress() const { return progress; }
 
 static void printItem(const panel& data)
 {
-    std::cout << std::left << "ID: " << std::setw(4) << data.id << std::setw(25) << data.label
-        << "length: " << std::setw(12) << print32nds(data.length)
-        << "width: " << std::setw(12)
-        << print32nds(data.width)
-        << "grain direction: " << data.grainDirection << '\n';
+    std::cout << std::left << "ID: " << std::setw(3) << data.id
+        << "length: " << std::setw(8) << print32nds(data.length)
+        << "width: " << std::setw(8) << print32nds(data.width) << '\n';
 }
 
 std::string print32nds(const int data)
@@ -179,13 +170,12 @@ std::string print32nds(const int data)
 
 void Optimize::print() const
 {
-    std::cout << "\nCurrent Values:" << std::endl;
-    std::cout << "Stock count: " << stocks.size() << '\n';
+    std::cout << "Stocks:" << std::endl;
     for (const auto& stock : stocks)
     {
         printItem(stock);
     }
-    std::cout << "\nPart count: " << parts.size() << '\n';
+    std::cout << "Parts:" << std::endl;
     for (const auto& part : parts)
     {
         printItem(part);
@@ -200,91 +190,18 @@ int convertTo32(const float value)
     return static_cast<int>(std::ceil(value * 32.0f));
 }
 
-bool Optimize::findFirstFit()
+/*
+ Finds and saves the smallest height and width of any part in the optimizer.
+ */
+void Optimize::calculateSmallestHW()
 {
-    // Gets the first unused panel and then the first unused stock and checks them
-    for (int j = 0; j < parts.size(); j++) // stocks array
-    {
-        std::cout << "Part: " << j << std::endl;
-        std::cout << "Parts left: " << parts.size() << std::endl;
-        for (int i = 0; i < parts.at(j).id; i++)
-        {
-            std::cout << "Stock: " << stocks.at(i).id << std::endl;
-            if (canFit(i, j))
-            {
-                // cache part and stock
-                stock s = stocks.at(i);
-                part p = parts.at(j);
+    if (parts.empty()) return;
 
-                // cut out stock and save new parts
-                stock stock1, stock2;
-
-                /*
-                 * stock 1, stock 1
-                 * part   , stock 2
-                 *
-                 * height is width
-                 */
-
-                // add stock1
-                // confirm width is larger than the smallest known
-                if ((s.width - p.width - kerf) >= smallestWidth)
-                {
-                    const std::string newStockLabel = s.label + "1";
-                    addStock(newStockLabel, s.length, s.width - p.width - kerf, s.grainDirection, 1,
-                             false);
-                }
-
-                // Add stock 2
-                if (((s.width - p.width - kerf) >= smallestWidth) && ((s.length - p.length - kerf) >= smallestLength))
-                {
-                    const std::string newStockLabel = s.label + "2";
-                    addStock(newStockLabel, s.length - p.length - kerf, s.width - p.width - kerf, s.grainDirection, 1,
-                             false);
-                }
-
-                // Move stock to used array
-                usedStocks.push_back(s);
-                stocks.erase(stocks.begin() + j);
-
-                // Move part to used array
-                usedParts.push_back(p);
-                parts.erase(parts.begin() + j);
-
-                // find the smallest values
-                recalculateSmallestValues();
-                // Sort arrays
-                sortPanelsByArea();
-
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool Optimize::canFit(const int partIndex, const int stockIndex) const
-{
-    // Check if the part at the given indexes have a valid fit
-    if ((parts.at(partIndex).length <= stocks.at(stockIndex).length) && (parts.at(partIndex).width <= stocks.
-        at(stockIndex).width))
-    {
-        // Part fits
-        return true;
-    }
-    // Can't fit
-    return false;
-}
-
-void Optimize::recalculateSmallestValues()
-{
     // set part width to first index
     smallestLength = parts.at(0).length;
     smallestWidth = parts.at(0).width;
     for (auto& part : parts)
     {
-        std::cout << "Part length: " << part.length / 32 << std::endl;
-        std::cout << "Part width: " << part.width / 32 << std::endl;
         if (part.length < smallestLength)
         {
             smallestLength = part.length;
@@ -294,7 +211,6 @@ void Optimize::recalculateSmallestValues()
             smallestWidth = part.width;
         }
     }
-    std::cout << "Small Width: " << smallestWidth / 32 << " Small Length: " << smallestLength / 32 << std::endl;
 }
 
 void Optimize::sortPanelsByArea()
@@ -304,6 +220,7 @@ void Optimize::sortPanelsByArea()
     {
         return a.area > b.area;
     });
+
     std::sort(stocks.begin(), stocks.end(), [](const panel& a, const panel& b)
     {
         return a.area > b.area;

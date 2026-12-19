@@ -30,19 +30,25 @@ GUI::GUI(QWidget* parent) : QWidget(parent)
 {
     // QT constructor
     // Create import button
-    button = new QPushButton("Import CSV", this);
-    button->setGeometry(50, 50, 150, 40);
-
+    importCSVButton = new QPushButton("Import CSV", this);
+    importCSVButton->setGeometry(50, 50, 150, 40);
     // Connect button to file dialogue function
-    connect(button, &QPushButton::clicked, this, &GUI::findCSV);
+    connect(importCSVButton, &QPushButton::clicked, this, &GUI::findCSV);
 
+    // Create optimize button
+    startOptimizationButton = new QPushButton("Start Optimization", this);
+    startOptimizationButton->setGeometry(50, 50, 150, 40);
+    // Connect button to file dialogue function
+    connect(startOptimizationButton, &QPushButton::clicked, this, &GUI::optimizerButtonHandler);
+    startOptimizationButton->hide();
     setupProgressBar();
 }
 
 GUI::~GUI()
 {
     delete optimizer;
-    delete button;
+    delete importCSVButton;
+    delete startOptimizationButton;
 }
 
 void GUI::paintEvent(QPaintEvent* event)
@@ -67,11 +73,22 @@ void GUI::findCSV()
     setupOptimizer(filename);
     */
 
-    button->hide();
-    progressBar->show();
-    progressLabel->show();
+    importCSVButton->hide();
+    startOptimizationButton->show();
 
     setupOptimizer("../test.csv");
+    update();
+}
+
+void GUI::optimizerButtonHandler()
+{
+    // hide call button
+    startOptimizationButton->hide();
+    // Run optimization
+    optimizer->runOptimization();
+    // Show progress bar once optimize has been called
+    progressBar->show();
+    progressLabel->show();
     update();
 }
 
@@ -90,7 +107,7 @@ void GUI::setupOptimizer(const QString& filePath)
     }
 
     // Pull project name from the csv if it exists
-    const std::string csvName = "Test"; // optimizer->getName();
+    const std::string csvName = optimizer->getName();
     std::string windowName = "Cut Optimizer";
     if (!csvName.empty())
     {

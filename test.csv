@@ -3,6 +3,6 @@ M,Oak 13/16,,,,
 T,0.8125,,,,
 K,0.125,,,,
 @,Length,Width,Quantity,Grain direction (optional),label
+P,36,2.75,1,v,Leaf Long Frame Piece
 P,36,3,1,v,Leaf Long Frame Piece
-P,37,2.5,1,v,Leaf Long Frame Piece
 S,37,6,1,v,1
