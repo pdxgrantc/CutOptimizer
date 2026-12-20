@@ -121,7 +121,7 @@ static void printPart(const panel& data)
 void Optimize::print() const
 {
     cout << "Current state:" << endl;
-    cout << "Kerf: " << print32nds(kerf) << endl;
+    // cout << "Kerf: " << print32nds(kerf) << endl;
     cout << "Stocks:" << endl;
 
     for (const auto& stock : stocks)
@@ -133,6 +133,7 @@ void Optimize::print() const
     {
         printPart(part);
     }
+    cout << "\n";
 }
 
 // Helper Functions
