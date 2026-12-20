@@ -48,20 +48,12 @@ void Optimize::processLine(const std::string& line)
         if (data.isValid)
         {
             addStock(data.label, data.length, data.width, data.grainDirection,
-                     data.count, true); 
+                     data.count, true);
         }
     }
     else if (tokens.at(0) == "K") // Kerf
     {
-        auto k = stringToFloat(tokens.at(1));
-        if (!k)
-        {
-            kerf = 0;
-        }
-        else
-        {
-            kerf = k.value();
-        }
+        kerf = convertTo32(stringToFloat(tokens.at(1)).value_or(0.0));
     }
     // If nothing else do nothing
 }

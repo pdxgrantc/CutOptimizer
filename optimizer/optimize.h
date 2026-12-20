@@ -19,7 +19,7 @@ class Optimize
 public:
     explicit Optimize(const std::string& filePath);
     std::string getName();
-    void runOptimization();
+    void runOptimization() const;
     void addStock(std::string label, float length, float width,
                   char grainDirection, int count, bool original);
     void addStock(std::string label, int length, int width,
@@ -49,9 +49,9 @@ private:
     float utilization{};
     int smallestWidth;
     int smallestLength;
+    bool solution{};
 
     void processLine(const std::string& line);
-    [[nodiscard]] bool canFit(int partIndex, int stockIndex) const;
     void calculateSmallestHW();
     void sortPanelsByArea();
 };
@@ -89,5 +89,9 @@ struct rawPanel
     char grainDirection;
     bool isValid;
 };
+
+// Helper functions
+int convertTo32(float value);
+std::string print32nds(int data);
 
 #endif // CUTOPTIMIZER_FILE_OPTIMIZE_H
