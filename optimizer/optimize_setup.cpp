@@ -34,7 +34,7 @@ void Optimize::addPart(std::string label, const float length, const float width,
 }
 
 void Optimize::addStock(std::string label, const float length,
-                        const float width, const char grainDirection,
+                        const float width, const float cost, const char grainDirection,
                         const int count, const bool original)
 {
     // Define struct values
@@ -45,6 +45,7 @@ void Optimize::addStock(std::string label, const float length,
     newPanel.grainDirection = grainDirection;
     newPanel.area = newPanel.length * newPanel.width;
     newPanel.original = original;
+    newPanel.cost = cost;
     // Push for number of parts
     for (int i = 0; i < count; i++)
     {
@@ -87,15 +88,6 @@ void Optimize::setProgress(const int newProgress)
     }
 }
 
-int Optimize::getProgress() const { return progress; }
-
-static void printItem(const panel& data)
-{
-    std::cout << std::left << "ID: " << std::setw(3) << data.id
-        << "length: " << std::setw(8) << print32nds(data.length)
-        << "width: " << std::setw(8) << print32nds(data.width) << '\n';
-}
-
 std::string print32nds(const int data)
 {
     const int fractionalComponent = data % 32;
@@ -109,17 +101,37 @@ std::string print32nds(const int data)
     return std::to_string(wholeComponent);
 }
 
+int Optimize::getProgress() const { return progress; }
+
+static void printStock(const stock& data)
+{
+    cout << std::left << "ID: " << std::setw(3) << data.id
+        << "length: " << std::setw(8) << print32nds(data.length)
+        << "width: " << std::setw(8) << print32nds(data.width)
+        << "cost: " << std::setw(8) << data.cost << '\n';
+}
+
+static void printPart(const panel& data)
+{
+    cout << std::left << "ID: " << std::setw(3) << data.id
+        << "length: " << std::setw(8) << print32nds(data.length)
+        << "width: " << std::setw(8) << print32nds(data.width) << '\n';
+}
+
 void Optimize::print() const
 {
-    std::cout << "Stocks:" << std::endl;
+    cout << "Current state:" << endl;
+    cout << "Kerf: " << print32nds(kerf) << endl;
+    cout << "Stocks:" << endl;
+
     for (const auto& stock : stocks)
     {
-        printItem(stock);
+        printStock(stock);
     }
-    std::cout << "Parts:" << std::endl;
+    cout << "Parts:" << endl;
     for (const auto& part : parts)
     {
-        printItem(part);
+        printPart(part);
     }
 }
 

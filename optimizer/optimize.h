@@ -20,7 +20,7 @@ public:
     explicit Optimize(const std::string& filePath);
     std::string getName();
     void runOptimization() const;
-    void addStock(std::string label, float length, float width,
+    void addStock(std::string label, float length, float width, float cost,
                   char grainDirection, int count, bool original);
     void addStock(std::string label, int length, int width,
                   char grainDirection, int count, bool original);
@@ -54,6 +54,10 @@ private:
     void processLine(const std::string& line);
     void calculateSmallestHW();
     void sortPanelsByArea();
+
+    // Optimizers
+    int score_fewest_panels_used();
+    int score_lowest_cost();
 };
 
 // holds validated data for a part to be cut or a stock sheet to use
@@ -71,13 +75,14 @@ struct panel
 
 struct part : panel
 {
-    bool isUsed{}; // value to show weather the pary/stock has been used
+    bool isUsed{}; // value to show weather the part/stock has been used
 };
 
 struct stock : panel
 {
     bool original{};
     bool isUsed{};
+    float cost{};
 };
 
 struct rawPanel
@@ -87,6 +92,7 @@ struct rawPanel
     float width;
     int count;
     char grainDirection;
+    float cost{};
     bool isValid;
 };
 

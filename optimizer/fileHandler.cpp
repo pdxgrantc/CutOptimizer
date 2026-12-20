@@ -34,7 +34,7 @@ void Optimize::processLine(const std::string& line)
     else if (tokens.at(0) == "P") // Part Line
     {
         rawPanel data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
-                                     tokens.at(4), tokens.at(5));
+                                     tokens.at(4), tokens.at(5), tokens.at(6));
         if (data.isValid)
         {
             addPart(data.label, data.length, data.width, data.grainDirection,
@@ -44,10 +44,11 @@ void Optimize::processLine(const std::string& line)
     else if (tokens.at(0) == "S") // Stock Line
     {
         rawPanel data = validateLine(tokens.at(1), tokens.at(2), tokens.at(3),
-                                     tokens.at(4), tokens.at(5));
+                                     tokens.at(4), tokens.at(5), tokens.at(6));
+
         if (data.isValid)
         {
-            addStock(data.label, data.length, data.width, data.grainDirection,
+            addStock(data.label, data.length, data.width, data.cost, data.grainDirection,
                      data.count, true);
         }
     }
@@ -61,13 +62,15 @@ void Optimize::processLine(const std::string& line)
 // takes panel input parameters and then returns a struct with processed data.
 // Value isValid within the struct will signify if there are input errors or
 // invalid values telling
-rawPanel validateLine(const std::string& index1, const std::string& index2,
-                      const std::string& index3, const std::string& index4,
-                      std::string index5)
+rawPanel validateLine(const std::string& length, const std::string& width,
+                      const std::string& quantity, const std::string& cost, const std::string& grainDirection,
+                      std::string label)
 {
     rawPanel data;
-    const auto l = stringToFloat(index1);
-    const auto w = stringToFloat(index2);
+    // convert to float and use .value() in if statement for assignment
+    const auto l = stringToFloat(length);
+    const auto w = stringToFloat(width);
+    const auto c = stringToFloat(cost);
 
     if (!l || !w)
     {
@@ -76,31 +79,43 @@ rawPanel validateLine(const std::string& index1, const std::string& index2,
     // We have valid length and width
     data.length = l.value();
     data.width = w.value();
+
+    // If no cost set to 0
+    if (c)
+    {
+        data.cost = c.value();
+    }
+    else
+    {
+        data.cost = 0.0;
+    }
+
     // If no grain direction default to v
-    if (index4.empty())
+    if (grainDirection.empty())
     {
         data.grainDirection = 'v';
     }
     else
     {
-        data.grainDirection = index4[0];
+        data.grainDirection = grainDirection[0];
     }
+
     // Set label
-    data.label = std::move(index5);
+    data.label = std::move(label);
 
     // Convert the count to an integer
     try
     {
-        data.count = std::stoi(index3);
+        data.count = std::stoi(quantity);
     }
     catch ([[maybe_unused]] const std::invalid_argument& e)
     {
-        std::cerr << "Error: Invalid count in " << index5 << "." << std::endl;
+        std::cerr << "Error: Invalid count in " << label << "." << std::endl;
         goto invalidRawPanelData;
     }
     catch ([[maybe_unused]] const std::out_of_range& e)
     {
-        std::cerr << "Error: Invalid count in " << index5 << "." << std::endl;
+        std::cerr << "Error: Invalid count in " << label << "." << std::endl;
         goto invalidRawPanelData;
     }
 
