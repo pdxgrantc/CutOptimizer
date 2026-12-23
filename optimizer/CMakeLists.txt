@@ -2,7 +2,8 @@ add_library(optimize STATIC
         optimize.cpp
         fileHandler.cpp
         optimize_setup.cpp
-        methods/fewest_panels_used.cpp
+        utils.cpp
+        methods/usableOffCuts.cpp
         methods/lowest_cost.cpp
 )
 

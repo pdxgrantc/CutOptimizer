@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <cstdint>
+#include <optional>
 
 // Forward Declarations
 struct panel;
@@ -47,16 +48,29 @@ private:
     int totalPartArea;
     int totalStockArea;
     float utilization{};
-    int smallestWidth;
-    int smallestLength;
     bool solution{};
+
+    int smallestWidth{};
+    int smallestLength{};
+    int smallestArea{};
+    int largestArea{};
+    //int smallestPartByWidth; // Stores the ID of the smallest part by width
+    //int smallestPartByLength; // Stores the ID of the smallest part by length
+
+    void updateStockVariables();
 
     void processLine(const std::string& line);
     void calculateSmallestHW();
     void sortPanelsByArea();
 
+    // Utils - Defined in utils.cpp
+    int getPartIndexByID(int) const; // Returns the index of a part based on an id. -1 will be error state
+    int getStockIndexByID(int) const; // Returns the index of a stock based on an id. -1 will be error state
+    std::optional<part> getPartByID(int) const; // Returns the part based on an id. null will be error state
+    std::optional<stock> getStockByID(int) const; // Returns the stock based on an id. null will be error state
+
     // Optimizers
-    int score_fewest_panels_used();
+    int usableOffCuts(int stockID, int partID);
     int score_lowest_cost();
 };
 
@@ -96,7 +110,7 @@ struct rawPanel
     bool isValid;
 };
 
-// Helper functions
+// Helper functionsvec
 int convertTo32(float value);
 std::string print32nds(int data);
 
