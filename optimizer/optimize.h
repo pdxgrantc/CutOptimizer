@@ -63,11 +63,15 @@ private:
     void calculateSmallestHW();
     void sortPanelsByArea();
 
-    // Utils - Defined in utils.cpp
-    int getPartIndexByID(int) const; // Returns the index of a part based on an id. -1 will be error state
-    int getStockIndexByID(int) const; // Returns the index of a stock based on an id. -1 will be error state
-    std::optional<part> getPartByID(int) const; // Returns the part based on an id. null will be error state
-    std::optional<stock> getStockByID(int) const; // Returns the stock based on an id. null will be error state
+    // Optimize Utility Function - Defined in utils.cpp
+    // Returns the index of a part based on an id. -1 will be error state
+    [[nodiscard]] int getPartIndexByID(int) const;
+    // Returns the index of a stock based on an id. -1 will be error state
+    [[nodiscard]] int getStockIndexByID(int) const;
+    // Returns the part based on an id. null will be error state
+    [[nodiscard]] std::optional<part> getPartByID(int) const;
+    // Returns the stock based on an id. null will be error state
+    [[nodiscard]] std::optional<stock> getStockByID(int) const;
 
     // Optimizers
     int usableOffCuts(int stockID, int partID);
