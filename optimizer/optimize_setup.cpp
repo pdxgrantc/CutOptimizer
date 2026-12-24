@@ -144,29 +144,6 @@ int convertTo32(const float value)
     return static_cast<int>(std::ceil(value * 32.0f));
 }
 
-/*
- Finds and saves the smallest height and width of any part in the optimizer.
- */
-void Optimize::calculateSmallestHW()
-{
-    if (parts.empty()) return;
-
-    // set part width to first index
-    smallestLength = parts.at(0).length;
-    smallestWidth = parts.at(0).width;
-    for (auto& part : parts)
-    {
-        if (part.length < smallestLength)
-        {
-            smallestLength = part.length;
-        }
-        if (part.width < smallestWidth)
-        {
-            smallestWidth = part.width;
-        }
-    }
-}
-
 void Optimize::sortPanelsByArea()
 {
     // Sort arrays by area

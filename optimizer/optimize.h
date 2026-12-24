@@ -15,6 +15,9 @@ struct rawPanel;
 // Aliases for increased readability
 using PartID = std::uint32_t;
 
+// using std declarations
+using std::string;
+
 class Optimize
 {
 public:
@@ -60,7 +63,6 @@ private:
     void updateStockVariables();
 
     void processLine(const std::string& line);
-    void calculateSmallestHW();
     void sortPanelsByArea();
 
     // Optimize Utility Function - Defined in utils.cpp
@@ -114,8 +116,23 @@ struct rawPanel
     bool isValid;
 };
 
-// Helper functionsvec
+// File specific helper functions
 int convertTo32(float value);
 std::string print32nds(int data);
+
+
+// new data structures
+
+struct newStock
+{
+    int64_t id{};
+    int64_t height{};
+    int64_t width{};
+    int64_t area{};
+    string humanName;
+    bool placed;
+    float cost;
+};
+
 
 #endif // CUTOPTIMIZER_FILE_OPTIMIZE_H
