@@ -1,12 +1,8 @@
-add_library(optimize STATIC
-        optimize.cpp
-        fileHandler.cpp
-        optimize_setup.cpp
-        utils.cpp
-        methods/usableOffCuts.cpp
-        methods/lowest_cost.cpp
+add_library(optimizer STATIC
+        optimizer.cpp
+        data/data.cpp
 )
 
-target_include_directories(optimize PUBLIC
+target_include_directories(optimizer PUBLIC
         ${PROJECT_SOURCE_DIR}
 )

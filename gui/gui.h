@@ -1,7 +1,7 @@
 #ifndef CUTOPTIMIZER_FILE_GUI_H
 #define CUTOPTIMIZER_FILE_GUI_H
 
-#include "../optimizer/optimize.h"
+#include "../optimizer/optimizer.h"
 #include <QProgressBar>
 #include <QPushButton>
 #include <QStyleOptionButton>
@@ -19,7 +19,7 @@ protected:
     void paintEvent(QPaintEvent* event) override;
 
 private:
-    Optimize* optimizer = nullptr;
+    Optimizer* optimizer = nullptr;
     QString filename; // used to save the csv filepath upon import
     QLabel* progressLabel = nullptr;
 
@@ -30,8 +30,8 @@ private:
 
     void findCSV();
     void optimizerButtonHandler();
-    void setupOptimizer(const QString&);
-    void drawStocks(QPainter& painter) const;
+    void importData(const QString&);
+    void drawSolution(QPainter& painter) const;
     void setProgress() const;
     void setupProgressBar();
 };

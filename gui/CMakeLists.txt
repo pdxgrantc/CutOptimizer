@@ -5,7 +5,7 @@ add_library(gui STATIC
 
 target_link_libraries(gui PUBLIC
         Qt6::Widgets
-        optimize
+        optimizer
 )
 
 target_include_directories(gui PUBLIC

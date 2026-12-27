@@ -6,6 +6,65 @@
 #include <cstdint>
 #include <optional>
 
+#include "optimize.h"
+
+// Custom data structures
+struct stock;
+struct part;
+struct panel; // used to hold values both stocks and parts have (height, width ext...)
+
+// Forward std declarations
+using std::vector;
+using std::string;
+
+class Data
+{
+private:
+    // Stock vectors
+    // Stocks which haven't had any parts placed
+    vector<stock> unusedStocks;
+    // Stocks which have parts associated with them
+    vector<stock> usedStocks;
+
+    // Part vectors
+    // Parts which have been placed on a stock panel
+    vector<part> unplacedParts;
+    // Parts that have been placed
+    vector<part> placedParts;
+
+public:
+    Data(string filePath);
+    void addStock();
+    void addPart();
+};
+
+struct panel
+{
+    int64_t id{};
+    int64_t height{};
+    int64_t width{};
+    int64_t area{};
+    string humanName;
+};
+
+struct part : panel
+
+{
+    // Placement values
+    int64_t stockID{};
+    int64_t x;
+    int64_t y;
+    bool placed{};
+};
+
+struct stock : part
+{
+    float cost{};
+    int64_t parentStock{};
+    vector<int64_t> placedPartIDs; // stores a list of the parts for a given panel
+};
+
+/*
 // Forward Declarations
 struct panel;
 struct part;
@@ -123,16 +182,5 @@ std::string print32nds(int data);
 
 // new data structures
 
-struct newStock
-{
-    int64_t id{};
-    int64_t height{};
-    int64_t width{};
-    int64_t area{};
-    string humanName;
-    bool placed;
-    float cost;
-};
-
-
+*/
 #endif // CUTOPTIMIZER_FILE_OPTIMIZE_H

@@ -9,8 +9,8 @@
 #include <utility>
 #include <vector>
 
-#include "fileHandler.h"
-#include "optimize.h"
+#include "../fileHandler.h"
+#include "../optimize.h"
 
 // Helper functions
 static std::optional<float> stringToFloat(const std::string& str);

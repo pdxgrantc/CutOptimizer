@@ -15,7 +15,7 @@
 #include <QApplication>
 #include <QColor>
 #include <QFileDialog>
-// #include <QLabel>
+#include <QLabel>
 #include <iostream>
 #include <vector>
 
@@ -23,7 +23,7 @@
 #include <QWidget>
 #include <string>
 
-#include "../optimizer/optimize.h"
+#include "../optimizer/optimizer.h"
 #include "gui.h"
 
 GUI::GUI(QWidget* parent) : QWidget(parent)
@@ -76,7 +76,7 @@ void GUI::findCSV()
     importCSVButton->hide();
     startOptimizationButton->show();
 
-    setupOptimizer("../test.csv");
+    importData("../test.csv");
     update();
 }
 
@@ -84,22 +84,28 @@ void GUI::optimizerButtonHandler()
 {
     // hide call button
     startOptimizationButton->hide();
+
+    /*
     // Run optimization
     optimizer->runOptimization();
+    */
+
     // Show progress bar once optimize has been called
     progressBar->show();
     progressLabel->show();
+
+    // repaint
     update();
 }
 
-void GUI::setupOptimizer(const QString& filePath)
+void GUI::importData(const QString& filePath)
 {
     // Read and process csv data
     // Try to create the optimizer with the filename
     // NOTE handle error if the csv is incorrect for some reason
     try
     {
-        optimizer = new Optimize(filePath.toStdString());
+        optimizer = new Optimizer(filePath.toStdString());
     }
     catch (const std::exception& e)
     {
@@ -140,14 +146,17 @@ void GUI::setupProgressBar()
 
 void GUI::setProgress() const
 {
-    progressBar->setValue(optimizer->getProgress());
+    progressBar->setValue(static_cast<int>(std::lround(optimizer->getProgress())));
 }
 
-void GUI::drawStocks(QPainter& painter) const
+void GUI::drawSolution(QPainter& painter) const
 {
-    const std::vector<stock> stocks = optimizer->getStocks();
+    /*
+    const renderData* data = optimizer->getRenderData();
+
 
     int y = 50;
+
 
     for (const auto& stock : stocks)
     {
@@ -171,6 +180,7 @@ void GUI::drawStocks(QPainter& painter) const
         // Move down for the next rectangle
         y += static_cast<int>(normalizedWidth) + 20;
     }
+    */
 }
 
 #endif // CUTOPTIMIZER_FILE_GUI_CPP

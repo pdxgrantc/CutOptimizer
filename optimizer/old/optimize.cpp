@@ -1,7 +1,7 @@
 #ifndef CUTOPTIMIZER_FILE_OPTIMIZE_CPP
 #define CUTOPTIMIZER_FILE_OPTIMIZE_CPP
 
-#include "optimize.h"
+#include "../optimize.h"
 #include <iostream>
 #include <algorithm>
 #include <fstream>

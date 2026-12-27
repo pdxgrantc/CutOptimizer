@@ -11,7 +11,7 @@
 
 #include <string>
 
-#include "optimize.h"
+#include "../optimize.h"
 
 void readLines(std::ifstream file);
 rawPanel validateLine(const std::string& length, const std::string& width,
