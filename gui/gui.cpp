@@ -13,11 +13,8 @@
  */
 
 #include <QApplication>
-#include <QColor>
 #include <QFileDialog>
-#include <QLabel>
 #include <iostream>
-#include <vector>
 
 #include <QPainter>
 #include <QWidget>
