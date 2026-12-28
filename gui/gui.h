@@ -2,15 +2,18 @@
 #define CUTOPTIMIZER_FILE_GUI_H
 
 #include "../optimizer/optimizer.h"
+#include "ResultsWidget.h"
+
+#include <QWidget>
 #include <QProgressBar>
 #include <QPushButton>
-#include <QStyleOptionButton>
 #include <QLabel>
-
-class QLabel;
+#include <QThread>
 
 class GUI : public QWidget
 {
+    Q_OBJECT
+
 public:
     explicit GUI(QWidget* parent = nullptr);
     ~GUI() override;
@@ -18,22 +21,37 @@ public:
 protected:
     void paintEvent(QPaintEvent* event) override;
 
+private slots:
+    void findCSV();
+    void optimizerButtonHandler();
+
+    // Called when the worker reports progress
+    void updateProgress(int value);
+
+    // Called when optimization finishes
+    void optimizationFinished();
+
 private:
     Optimizer* optimizer = nullptr;
-    QString filename; // used to save the csv filepath upon import
-    QLabel* progressLabel = nullptr;
+    QThread* optimizationThread = nullptr;
+    ResultsWidget* resultsWidget = nullptr;
+    QString filename;
 
     // Visible elements
     QPushButton* importCSVButton = nullptr;
     QPushButton* startOptimizationButton = nullptr;
-    QProgressBar* progressBar = nullptr;
 
-    void findCSV();
-    void optimizerButtonHandler();
-    void importData(const QString&);
-    void drawSolution(QPainter& painter) const;
-    void setProgress() const;
+    QProgressBar* progressBar = nullptr;
+    QLabel* progressLabel = nullptr;
+
+    // GUI setup
     void setupProgressBar();
+    void importData(const QString& filePath);
+
+    void setProgress() const;
+
+    // Drawing
+    void drawSolution(QPainter& painter) const;
 };
 
-#endif // CUTOPTIMIZER_FILE_GUI_H
+#endif

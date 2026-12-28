@@ -18,23 +18,24 @@ struct renderData;
 class Optimizer
 {
     Data* optimizerData;
-    float progress{};
     string projectName;
     int64_t nextPartID{};
     int64_t nextStockID{};
+    float progress{};
 
 public:
     Optimizer(const string& filePath);
     ~Optimizer();
+    float getProgress() const;
 
     // Data Functions
     void addStock(const vector<string>& stockTokens);
     void addPart(const vector<string>& partTokens);
 
     // GUI Functions
+    void runOptimization();
     string getName();
-    [[nodiscard]] float getProgress() const;
-    renderData* getRenderData() const;
+    Data getData() const;
 
 private:
     // CSV File handling functions

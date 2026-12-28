@@ -15,12 +15,12 @@
 #include <QApplication>
 #include <QFileDialog>
 #include <iostream>
-
 #include <QPainter>
 #include <QWidget>
 #include <string>
 
 #include "../optimizer/optimizer.h"
+#include "OptimizationWorker.h"
 #include "gui.h"
 
 GUI::GUI(QWidget* parent) : QWidget(parent)
@@ -38,6 +38,11 @@ GUI::GUI(QWidget* parent) : QWidget(parent)
     // Connect button to file dialogue function
     connect(startOptimizationButton, &QPushButton::clicked, this, &GUI::optimizerButtonHandler);
     startOptimizationButton->hide();
+
+    // Setup the results display widget
+    resultsWidget = new ResultsWidget(this);
+    resultsWidget->hide();
+
     setupProgressBar();
 }
 
@@ -51,10 +56,16 @@ GUI::~GUI()
 void GUI::paintEvent(QPaintEvent* event)
 {
     QPainter painter(this);
-    // drawStocks(painter, optimize);
+
+    // 2. Enable anti-aliasing for smoother edges
+    painter.setRenderHint(QPainter::Antialiasing);
+
+    // Draw solution
+    drawSolution(painter);
 }
 
 /*
+ * @function findCSV
  * @brief Function to draw basic ux to allow the use to import a csv
  */
 void GUI::findCSV()
@@ -79,19 +90,49 @@ void GUI::findCSV()
 
 void GUI::optimizerButtonHandler()
 {
-    // hide call button
     startOptimizationButton->hide();
 
-    /*
-    // Run optimization
-    optimizer->runOptimization();
-    */
+    progressBar->setValue(0);
 
-    // Show progress bar once optimize has been called
     progressBar->show();
     progressLabel->show();
 
-    // repaint
+    optimizationThread = new QThread(this);
+
+    auto* worker = new OptimizationWorker(optimizer);
+
+    worker->moveToThread(optimizationThread);
+
+    connect(optimizationThread, &QThread::started,
+            worker, &OptimizationWorker::run);
+
+    connect(worker, &OptimizationWorker::progressUpdated,
+            this, &GUI::updateProgress);
+
+    connect(worker, &OptimizationWorker::finished,
+            this, &GUI::optimizationFinished);
+
+    connect(worker, &OptimizationWorker::finished,
+            optimizationThread, &QThread::quit);
+
+    connect(worker, &OptimizationWorker::finished,
+            worker, &QObject::deleteLater);
+
+    connect(optimizationThread, &QThread::finished,
+            optimizationThread, &QObject::deleteLater);
+
+    optimizationThread->start();
+}
+
+void GUI::updateProgress(int value)
+{
+    progressBar->setValue(value);
+}
+
+void GUI::optimizationFinished()
+{
+    progressLabel->setText("Optimization complete!");
+
     update();
 }
 
@@ -149,7 +190,8 @@ void GUI::setProgress() const
 void GUI::drawSolution(QPainter& painter) const
 {
     /*
-    const renderData* data = optimizer->getRenderData();
+    // Should return a copy of then data class once a solution has been found
+    const renderData* data = optimizer->getData()
 
 
     int y = 50;
@@ -178,6 +220,28 @@ void GUI::drawSolution(QPainter& painter) const
         y += static_cast<int>(normalizedWidth) + 20;
     }
     */
+}
+
+void renderUnplacedUnused(int64_t startingY, int64_t startingX)
+{
+    int64_t currentY = startingY;
+    int64_t ySpacing = 10;
+    // Unused stock
+    painter.setPen(Qt::black);
+    painter.setPen(Qt::green);
+
+    // Unplaced parts
+}
+
+void GUI::optimizationFinished()
+{
+    progressLabel->setText("Optimization complete!");
+
+    progressBar->hide();
+
+    resultsWidget->setResults(optimizer);
+
+    resultsWidget->show();
 }
 
 #endif // CUTOPTIMIZER_FILE_GUI_CPP

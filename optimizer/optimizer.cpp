@@ -42,12 +42,9 @@ float Optimizer::getProgress() const
     return progress;
 }
 
-renderData* Optimizer::getRenderData() const
+Data Optimizer::getData() const
 {
-    auto* data = new renderData;
-    data->parts = optimizerData->placedParts;
-    data->stocks = optimizerData->usedStocks;
-    return data;
+    return *optimizerData;
 }
 
 void Optimizer::addStock(const vector<string>& stockTokens)

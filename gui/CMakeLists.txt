@@ -1,6 +1,8 @@
 add_library(gui STATIC
         gui.cpp
         gui.h
+        OptimizationWorker.cpp
+        ResultsWidget.cpp
 )
 
 target_link_libraries(gui PUBLIC
